@@ -159,10 +159,10 @@ se comportaram durante as duas guerras mundiais?**
 
 O objetivo geral é descrever e comparar a evolução dessas séries. Os objetivos específicos são:
 
-1. Comparar os níveis e o ritmo de crescimento dos três setores;
-2. Identificar mudanças na composição e nos principais itens de cada setor;
-3. Avaliar a associação entre as produções de fios e de tecidos;
-4. Comparar as quedas observadas nas duas guerras mundiais.
+1. Comparar os níveis e o ritmo de crescimento dos três setores
+2. Identificar mudanças na composição e nos principais itens de cada setor
+3. Avaliar a associação entre as produções de fios e de tecidos
+4. Comparar as quedas observadas nas duas guerras mundiais
 
 O artigo está organizado da seguinte forma: a @sec-metodos descreve os dados e os métodos; a
 @sec-resultados apresenta e discute os resultados; e a @sec-conclusao reúne as considerações finais.
@@ -687,18 +687,16 @@ correlacoes <- bind_rows(
 tabela(correlacoes, 2)
 ```
 
-Nos valores anuais, o coeficiente de Pearson foi `r num(correlacoes$Pearson[1], 2)`. Nas variações
-anuais, a associação também foi forte, com coeficientes de `r num(correlacoes$Pearson[2], 2)`
-(Pearson) e `r num(correlacoes$Spearman[2], 2)` (Spearman). Sem o período de 1940 a 1946, os
+Nos valores anuais, o coeficiente de Pearson foi `r num(correlacoes$Pearson[1], 2)`. Nas variações anuais, a associação também foi forte, com coeficientes de `r num(correlacoes$Pearson[2], 2)`(Pearson) e `r num(correlacoes$Spearman[2], 2)` (Spearman). Sem o período de 1940 a 1946, os
 valores foram `r num(correlacoes$Pearson[3], 2)` e `r num(correlacoes$Spearman[3], 2)`,
-respectivamente. Esses resultados indicam que a associação não decorre apenas de tendências comuns, uma preocupação
+respectivamente. Nesse sentido, esses resultados indicam que a associação não decorre apenas de tendências comuns, uma preocupação
 discutida por Granger e Newbold [-@Granger1974] no contexto de regressões entre séries temporais. O resultado é coerente
 com a ligação produtiva entre fios e tecidos, mas não demonstra causalidade.
 
 A composição dos fios também mudou (@fig-fibras). Em `r ano_flock`, primeiro ano em que as três
 categorias têm registro, o algodão representava `r num(parte_fio("Cotton_yarn", ano_flock), 1)`% do
 total. Em 1985, sua participação era de `r num(parte_fio("Cotton_yarn", 1985), 1)`%. A categoria de
-outras fibras e misturas passou de `r num(parte_fio("Other_yarn", ano_flock), 1)`% para
+outras fibras passou de `r num(parte_fio("Other_yarn", ano_flock), 1)`% para
 `r num(parte_fio("Other_yarn", 1985), 1)`%, um aumento de
 `r num(parte_fio("Other_yarn", 1985) - parte_fio("Other_yarn", ano_flock), 1)` pontos percentuais. As
 participações anteriores a `r ano_flock` não são diretamente comparáveis, pois a categoria *flock*
@@ -726,9 +724,7 @@ plot_ly(composicao, x = ~Year, y = ~Pct, color = ~Fibra, type = "scatter", mode 
   config(displayModeBar = FALSE)
 ```
 
-A seda crua apresentou uma trajetória de queda. A produção máxima foi de `r num(pico_seda$valor)`
-toneladas, em `r pico_seda$ano`, e o último registro, de
-`r num(valor("Raw_silk", ultimo_ano("Raw_silk")))` toneladas, em `r ultimo_ano("Raw_silk")`. A
+A produção de seda crua cresceu até o  valor máximo de r num(pico_seda$valor) toneladas, em r pico_seda$ano, e houve um declínio depois disso, com último registro de r num(valor("Raw_silk", ultimo_ano("Raw_silk"))) toneladas em r ultimo_ano("Raw_silk"). A
 @fig-seda compara a seda com os fios de algodão nos anos em que há dados dos dois itens. Como os eixos
 são diferentes, apenas os momentos de aumento e de queda devem ser comparados.
 
