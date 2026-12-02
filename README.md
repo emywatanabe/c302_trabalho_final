@@ -13,9 +13,9 @@ Estatística da Universidade Federal do Paraná (UFPR).
 
 ## Links
 
-Aplicativo Shiny: COLOQUE AQUI O LINK DO APLICATIVO
+Aplicativo Shiny: https://analisebateria.shinyapps.io/c302_trabalho_final/
 
-Vídeo no YouTube: COLOQUE AQUI O LINK DO VÍDEO
+Vídeo no YouTube: https://youtu.be/bqW7fX7dJ8o
 
 ## Apresentação
 
