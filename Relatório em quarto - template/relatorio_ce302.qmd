@@ -28,6 +28,13 @@ format:
     fig-cap-location: bottom
     tbl-cap-location: top
     embed-resources: true
+    include-in-header:
+      text: |
+        <style>
+          /* texto justificado e hifenização em português */
+          main p, main li, .csl-entry { text-align: justify; hyphens: auto; }
+          figcaption p, .callout-title p { text-align: inherit; }
+        </style>
 bibliography: referencias.bib
 csl: abnt.csl
 execute:
@@ -153,9 +160,9 @@ crescimento durante a Primeira Guerra Mundial e indicam uma crise de 1929 mais p
 uma recuperação mais forte. Esses estudos mostram que as conclusões dependem das séries analisadas e
 da forma como a produção é medida.
 
-Neste contexto, o presente trabalho busca responder à seguinte questão: **como evoluíram as séries
+Neste contexto, o presente trabalho busca responder à seguinte questão: como evoluíram as séries
 disponíveis dos setores de alimentos, têxteis e transporte na Itália, entre 1861 e 1985, e como elas
-se comportaram durante as duas guerras mundiais?**
+se comportaram durante as duas guerras mundiais?
 
 O objetivo geral é descrever e comparar a evolução dessas séries. Os objetivos específicos são:
 
@@ -216,14 +223,14 @@ grafico_linha_tempo()
 
 Alguns aspectos das variáveis são importantes para a interpretação:
 
-- **Definição dos períodos:** entre 1871 e 1950, os dados de alimentos seguem o ano fiscal, que pode
+- Definição dos períodos: entre 1871 e 1950, os dados de alimentos seguem o ano fiscal, que pode
   ser diferente do ano civil;
-- **Veículos ferroviários:** a descrição da fonte indica o número de veículos pertencentes à ferrovia
+- Veículos ferroviários: a descrição da fonte indica o número de veículos pertencentes à ferrovia
   italiana, e não a quantidade fabricada;
-- **Automóveis:** a fonte informa apenas o número de automóveis, sem indicar se ele corresponde à
+- Automóveis: a fonte informa apenas o número de automóveis, sem indicar se ele corresponde à
   produção anual;
-- **Navios:** a tonelagem bruta mede o volume interno das embarcações, e não sua massa;
-- **Fibras têxteis:** a categoria *flock* foi mantida com o nome original, pois o tipo exato de fibra
+- Navios: a tonelagem bruta mede o volume interno das embarcações, e não sua massa;
+- Fibras têxteis: a categoria *flock* foi mantida com o nome original, pois o tipo exato de fibra
   não pôde ser confirmado na documentação consultada.
 
 A documentação do banco também informa que as séries não formam uma reconstrução coerente do
@@ -236,7 +243,7 @@ retirados de cada cálculo e não foram substituídos por zero. Para evitar cont
 de fios e de tecidos não foram somados às categorias que os formam.
 
 Para uma comparação inicial dos setores, os itens com fatores de conversão definidos foram
-convertidos para **toneladas aproximadas**. Um quintal corresponde a
+convertidos para toneladas aproximadas. Um quintal corresponde a
 `r num(fator_t[["Glucose"]], 1)` t. Para a cerveja, considerou-se 1 hectolitro equivalente a
 `r num(fator_t[["Beer"]], 1)` t. Para 100 litros de álcool puro, o valor usado foi
 `r num(fator_t[["Ethyl_alcohol_1"]], 4)` t. As séries de açúcar, fios, tecidos e seda já estavam em
@@ -272,11 +279,11 @@ diferenças foi `r sum(!confere$igual)`.
 
 ## Análise estatística {#sec-estatistica}
 
-**Análise descritiva.** Foram calculados média, mediana, desvio padrão (DP), mínimo, máximo e
+Análise descritiva. Foram calculados média, mediana, desvio padrão (DP), mínimo, máximo e
 coeficiente de variação (CV). O CV é o desvio padrão dividido pela média, em porcentagem. Ele permite
 comparar a variabilidade relativa de séries com escalas diferentes.
 
-**Índice de crescimento dos setores.** Para comparar itens com unidades diferentes, foi construído
+Índice de crescimento dos setores. Para comparar itens com unidades diferentes, foi construído
 um índice a partir das variações logarítmicas entre registros consecutivos. Para o setor $s$ no ano
 $t$, o índice é dado por
 
@@ -297,7 +304,7 @@ do volume total.
 #| code: !expr codigo_fonte("10_panorama.R", c("indice_encadeado", "indice_setores"))
 ```
 
-**Taxas de crescimento por período.** Para itens selecionados, foi ajustada a tendência log-linear
+Taxas de crescimento por período. Para itens selecionados, foi ajustada a tendência log-linear
 
 $$
 \log(y_t) = \beta_0 + \beta_1 t + \varepsilon_t,
@@ -307,16 +314,16 @@ em que $y_t$ é o valor do item no ano $t$. A taxa média anual, em porcentagem,
 $100(e^{\hat{\beta}_1} - 1)$. Foram considerados os períodos de 1900 a 1913, 1920 a 1938, 1948 a 1973
 e 1974 a 1985, o que exclui os anos das guerras e parte dos períodos de transição. Exigiram-se pelo
 menos dez observações. Como valores de anos próximos tendem a ser dependentes, as taxas da
-@eq-tendencia foram usadas **apenas de forma descritiva**, sem testes de significância.
+@eq-tendencia foram usadas apenas de forma descritiva, sem testes de significância.
 
-**Correlação.** A associação entre fios e tecidos foi avaliada pelos coeficientes de Pearson e de
+Correlação. A associação entre fios e tecidos foi avaliada pelos coeficientes de Pearson e de
 Spearman, este último baseado em postos [@Spearman1904]. Séries temporais com fortes tendências podem
 produzir associações espúrias [@Granger1974]. Por isso, as correlações foram calculadas tanto nos
 valores anuais quanto nas variações logarítmicas entre anos consecutivos. Também foi realizada uma
 análise de sensibilidade, sem o período que concentra as maiores variações. Os coeficientes foram interpretados de
 forma descritiva. O coeficiente de Spearman também foi usado na análise dos navios.
 
-**Comparação entre as guerras.** Os valores de cada item foram expressos em relação a um ano-base:
+Comparação entre as guerras. Os valores de cada item foram expressos em relação a um ano-base:
 
 $$
 G_{i,t} = 100 \times \frac{y_{i,t}}{y_{i,b}},
@@ -339,7 +346,7 @@ Os menores índices foram comparados pelo teste exato de postos sinalizados de W
 pareados [@Wilcoxon1945]. A hipótese nula é que a distribuição das diferenças entre as guerras é
 simétrica em torno de zero. Foi adotado um teste bilateral, com nível de significância de 5%. Como
 alguns itens pertencem ao mesmo setor, eles podem não ser independentes. Por isso, o teste tem
-**caráter exploratório**.
+caráter exploratório.
 
 ## Ferramentas e reprodutibilidade {#sec-ferramentas}
 
@@ -349,6 +356,10 @@ utilizado na organização dos dados, e os gráficos foram elaborados com `ggplo
 [@Xie2015]. Os resultados numéricos são calculados durante sua geração e inseridos automaticamente
 no texto. Um aplicativo complementar foi desenvolvido em Shiny [@Shiny2026] e utiliza os mesmos dados
 e funções de preparação.
+
+O aplicativo está disponível em
+<https://analisebateria.shinyapps.io/c302_trabalho_final/>. A apresentação do trabalho em vídeo
+pode ser assistida em <https://youtu.be/bqW7fX7dJ8o>.
 
 # Resultados e Discussão {#sec-resultados}
 
@@ -1058,8 +1069,8 @@ Primeira, em `r pior_g1`. A mediana dos menores índices foi de
 ($V$ = `r num(teste$statistic)`; `r valor_p(teste$p.value)`), ao nível de 5%, `r decisao`.
 
 Portanto, a queda foi mais intensa na Segunda Guerra para a maioria dos itens, mas esse padrão não
-deve ser generalizado para toda a indústria. O resultado do teste **não prova que os efeitos foram
-iguais**. Com apenas `r nrow(comparacao)` itens, a capacidade de detectar diferenças é limitada. Além
+deve ser generalizado para toda a indústria. O resultado do teste não prova que os efeitos foram
+iguais. Com apenas `r nrow(comparacao)` itens, a capacidade de detectar diferenças é limitada. Além
 disso, os itens podem ser dependentes, e os períodos têm durações diferentes
 (`r diff(guerras_analise$g1$italia) + 1` e `r diff(guerras_analise$g2$italia) + 1` anos). O período
 mais longo oferece mais oportunidades para que um valor muito baixo seja observado. Há ainda anos sem
@@ -1069,36 +1080,36 @@ dados para alguns itens.
 
 Os resultados devem ser interpretados considerando as seguintes limitações:
 
-- **Cobertura:** as séries têm períodos diferentes, e algumas terminam antes de 1985. A série de
+- Cobertura: as séries têm períodos diferentes, e algumas terminam antes de 1985. A série de
   substituto de café, por exemplo, termina em `r ultimo_ano("Coffee_substitute")`, e a de óleo de
   sementes, em `r ultimo_ano("Seed_oil")`. Assim, parte da queda do volume de alimentos nos anos 1980
   decorre da falta de dados. No entanto, também houve redução da produção de açúcar, de
   `r extenso(valor("Sugar", 1981))` de toneladas em 1981 para `r extenso(valor("Sugar", 1982))` em 1982;
-- **Medição:** a conversão para toneladas é aproximada e reúne medidas diferentes. Nos têxteis, o
+- Medição: a conversão para toneladas é aproximada e reúne medidas diferentes. Nos têxteis, o
   volume soma fios e tecidos, embora parte dos fios possa ter sido usada na produção dos tecidos;
-- **Definição das variáveis:** as séries ferroviárias são descritas como veículos pertencentes à
+- Definição das variáveis: as séries ferroviárias são descritas como veículos pertencentes à
   ferrovia, e o tipo de fibra da categoria *flock* não foi confirmado;
-- **Dependência temporal:** as observações anuais não são independentes. Por isso, as taxas e as
+- Dependência temporal: as observações anuais não são independentes. Por isso, as taxas e as
   correlações foram interpretadas de forma descritiva;
-- **Escolhas de análise:** os resultados podem variar conforme os itens, os períodos e os anos-base;
-- **Causalidade:** o estudo identifica mudanças e associações, mas não permite determinar suas causas.
+- Escolhas de análise: os resultados podem variar conforme os itens, os períodos e os anos-base;
+- Causalidade: o estudo identifica mudanças e associações, mas não permite determinar suas causas.
 
 # Conclusão {#sec-conclusao}
 
 Este trabalho analisou a evolução de séries dos setores de alimentos, têxteis e transporte na Itália,
 entre 1861 e 1985. Em resposta aos objetivos, destacam-se os seguintes resultados:
 
-1. **Crescimento dos setores:** o maior crescimento do índice foi observado nos alimentos
+1. Crescimento dos setores: o maior crescimento do índice foi observado nos alimentos
    (`r num(ind_setor$Alimentos$taxa, 1)`% ao ano, em média), seguido pelo transporte
    (`r num(ind_setor$Transporte$taxa, 1)`%) e pelos têxteis (`r num(ind_setor$Têxteis$taxa, 1)`%). O
    ritmo, entretanto, variou entre os itens e os períodos (@sec-geral e @sec-periodos);
-2. **Mudanças internas:** o açúcar e a cerveja ganharam destaque nos alimentos, outras fibras
+2. Mudanças internas: o açúcar e a cerveja ganharam destaque nos alimentos, outras fibras
    aumentaram sua participação nos fios e a produção de seda diminuiu. No transporte, na década de
    1970, foram lançados menos navios do que um século antes, mas com tonelagem média maior, e o número
    de automóveis aumentou expressivamente (@sec-alimentos, @sec-textil e @sec-transporte);
-3. **Fios e tecidos:** a associação foi forte tanto nos valores anuais quanto nas variações anuais
+3. Fios e tecidos: a associação foi forte tanto nos valores anuais quanto nas variações anuais
    (@tbl-correlacao);
-4. **Guerras mundiais:** o menor índice foi inferior na Segunda Guerra em `r pior_g2` dos
+4. Guerras mundiais: o menor índice foi inferior na Segunda Guerra em `r pior_g2` dos
    `r nrow(comparacao)` itens. Contudo, `r decisao` (`r valor_p(teste$p.value)`) (@sec-comparacao).
 
 Os resultados mostram a importância de analisar os itens separadamente, pois os totais podem ocultar
