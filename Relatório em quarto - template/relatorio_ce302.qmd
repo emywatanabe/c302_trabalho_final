@@ -1109,11 +1109,9 @@ valor adicionado, além de utilizar modelos de séries temporais adequados à de
 ::: {.callout-note}
 # Declaração de Uso de Inteligência Artificial
 
-Este trabalho utilizou inteligência artificial (IA) como ferramenta de apoio. O assistente Claude
-(Anthropic) foi utilizado na programação do aplicativo, na elaboração dos códigos e cálculos, na
-escolha e aplicação dos métodos estatísticos, na busca de referências, na interpretação dos
-resultados e na redação deste relatório. Os autores são responsáveis pela revisão de todo o
-conteúdo, pela verificação dos resultados e das referências e pelas conclusões apresentadas.
+Este trabalho utilizou inteligência artificial (IA) como ferramenta de apoio. O Claude
+(Anthropic) foi utilizado na programação do aplicativo, ajudo no estilo css, em organizar de melhor 
+forma os graficos e o menu e na revisão de dicção na redação deste relatório.
 :::
 
 # Referências {.unnumbered}
