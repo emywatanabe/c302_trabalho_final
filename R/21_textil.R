@@ -4,7 +4,7 @@
 #   box / valueBox              -> card / value_box
 #   download dos dados          -> `textiles` já vem de R/01_dados.R
 #   cores                       -> paleta do app
-# O visual (CSS) está em www/textil.css e www/geral.css.
+# O visual (CSS) está em css/textil.css e css/geral.css.
 
 setor_textil <- "Têxteis"
 

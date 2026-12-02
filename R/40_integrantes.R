@@ -10,12 +10,13 @@ integrantes <- tribble(
 )
 
 cartao_integrante <- function(nome, curso, foto) {
-  tem_foto <- file.exists(file.path("www", foto))
+  # as fotos ficam em css/fotos/ (ex.: css/fotos/shirley.jpg)
+  tem_foto <- file.exists(file.path("css", foto))
 
   card(
     class = "cartao-integrante",
     if (tem_foto) {
-      img(src = foto, alt = paste("Foto de", nome), class = "foto-integrante")
+      img(src = paste0("css/", foto), alt = paste("Foto de", nome), class = "foto-integrante")
     } else {
       div(class = "foto-integrante sem-foto", substr(nome, 1, 1))
     },

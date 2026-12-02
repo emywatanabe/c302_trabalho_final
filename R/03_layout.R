@@ -43,6 +43,10 @@ pagina <- function(id, titulo, subtitulo, ...) {
 
 
 
+# O Shiny só publica sozinho a pasta www/. Como os arquivos visuais ficam na
+# pasta css/, ela é publicada aqui com o mesmo nome. Ex.: css/geral.css
+addResourcePath("css", "css")
+
 layout_template <- function(titulo, menu, ..., filtros = NULL) {
   fluidPage(
     title = titulo,
@@ -52,10 +56,10 @@ layout_template <- function(titulo, menu, ..., filtros = NULL) {
     tags$head(
       tags$link(rel = "stylesheet",
                 href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"),
-      # o CSS fica na pasta www/ (o geral primeiro, depois um por página)
+      # o CSS fica na pasta css/ (o geral primeiro, depois um por página)
       lapply(c("geral.css", "panorama.css", "alimentos.css", "textil.css",
                "transporte.css", "integrantes.css"),
-             function(arq) tags$link(rel = "stylesheet", href = arq))
+             function(arq) tags$link(rel = "stylesheet", href = paste0("css/", arq)))
     ),
     div(class = "layout",
         # 1) menu de ícones
@@ -67,7 +71,7 @@ layout_template <- function(titulo, menu, ..., filtros = NULL) {
         # 3) filtros (só se pedir)
         if (!is.null(filtros)) div(class = "filtros", h4("Filtros"), filtros)
     ),
-    # clicar num ícone troca de página (www/menu.js)
-    tags$script(src = "menu.js")
+    # clicar num ícone troca de página (css/menu.js)
+    tags$script(src = "css/menu.js")
   )
 }

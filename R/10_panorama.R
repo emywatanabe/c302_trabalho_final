@@ -431,7 +431,7 @@ texto_indice <- function() {
 
 # PARTE 4 — HTML DO PANORAMA (as caixas div)
 # Aqui só se MONTA a estrutura (div, span). O visual de cada class
-# está em www/panorama.css.   Ex.: class = "bud-bar"  ->  .bud-bar { }
+# está em css/panorama.css.   Ex.: class = "bud-bar"  ->  .bud-bar { }
 
 # ---------------------------------------------------------------------
 # CARTÕES DE NÚMEROS (topo do Dashboard 1 e do Dashboard 2)
@@ -523,7 +523,7 @@ html_top3 <- function(tp) {
 # ---------------------------------------------------------------------
 ui_panorama <- function() {
   pagina("home", "Panorama", "Indústria italiana, 1861–1985",
-         navset_tab(                          # menu padrão (visual em www/geral.css)
+         navset_tab(                          # menu padrão (visual em css/geral.css)
            nav_panel("Dashboard 1 · Visão geral",
                           uiOutput("d1_kpis"),
                           layout_columns(

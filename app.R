@@ -1,4 +1,3 @@
-
 # app.R — DASHBOARD PRINCIPAL (Indústria italiana, 1861–1985)
 #
 #   R/10_panorama.R         Panorama (Dashboard 1 + Dashboard 2)

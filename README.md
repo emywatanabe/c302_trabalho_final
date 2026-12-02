@@ -143,7 +143,7 @@ indicam no título o cálculo ou a verificação que apresentam.
 |---|---|
 | `app.R` | Arquivo principal, que reúne as páginas e inicia o painel |
 | `R` | Preparação dos dados, configuração visual e código de cada página |
-| `www` | Arquivos de estilo e funcionamento do menu |
+| `css` | Arquivos de estilo (CSS) e funcionamento do menu (JavaScript) |
 | `dados` | Dados dos três setores |
 | `analise` | Dados e documentos da análise das guerras |
 | `Relatório em quarto - template` | Relatório, referências bibliográficas e estilo ABNT |
