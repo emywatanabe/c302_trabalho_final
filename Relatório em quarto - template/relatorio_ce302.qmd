@@ -194,7 +194,7 @@ tibble(
   tabela()
 ```
 
-A tabela de alimentos inclui açúcar, glicose, sucedâneo de café, óleo de sementes, duas categorias de
+A tabela de alimentos inclui açúcar, glicose, substituto de café, óleo de sementes, duas categorias de
 álcool etílico e cerveja. A de têxteis reúne fios e tecidos da indústria do algodão, separados por
 tipo de fibra, seus totais e a seda crua. A de transporte contém o número e a tonelagem bruta dos
 navios lançados, quatro categorias de veículos ferroviários, automóveis de passeio e outros veículos
@@ -595,7 +595,7 @@ entre 1920 e 1938 (@tbl-taxas).
 
 ```{r}
 #| label: fig-calor
-#| fig-cap: "Média e desvio padrão (±) por década. Açúcar, glicose, sucedâneo de café e óleo de sementes em toneladas; cerveja e álcool (etanol) em hectolitros. A cor representa log(1 + média)."
+#| fig-cap: "Média e desvio padrão (±) por década. Açúcar, glicose, substituto de café e óleo de sementes em toneladas; cerveja e álcool (etanol) em hectolitros. A cor representa log(1 + média)."
 #| fig-height: 5.5
 #| column: page
 
@@ -603,7 +603,7 @@ grafico_heat_alimentos()
 ```
 
 A @fig-ranking compara a posição dos itens com a mesma unidade. O açúcar e a cerveja ocupam o primeiro
-lugar em seus grupos, de forma contínua, desde `r texto_lideres`. As demais posições variam mais. Como a posição considera apenas a ordem,
+lugar em seus grupos, de forma contínua, desde `r texto_lideres`. As demais posições variam mais, a exemplo do substituto do café que é bem visível a mudança de posição. Como a posição considera apenas a ordem,
 ela não mostra a diferença entre os valores. Além disso, a quantidade de anos com dados varia entre
 os itens e as décadas.
 
@@ -1074,7 +1074,7 @@ dados para alguns itens.
 Os resultados devem ser interpretados considerando as seguintes limitações:
 
 - **Cobertura:** as séries têm períodos diferentes, e algumas terminam antes de 1985. A série de
-  sucedâneo de café, por exemplo, termina em `r ultimo_ano("Coffee_substitute")`, e a de óleo de
+  substituto de café, por exemplo, termina em `r ultimo_ano("Coffee_substitute")`, e a de óleo de
   sementes, em `r ultimo_ano("Seed_oil")`. Assim, parte da queda do volume de alimentos nos anos 1980
   decorre da falta de dados. No entanto, também houve redução da produção de açúcar, de
   `r extenso(valor("Sugar", 1981))` de toneladas em 1981 para `r extenso(valor("Sugar", 1982))` em 1982;
